@@ -1,0 +1,6 @@
+{
+  "name": "SocialGram",
+  "description": "A modern Glassmorphism social media platform featuring posts, comments, likes, followers, notifications, dark/light mode, and Django full-stack project files.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

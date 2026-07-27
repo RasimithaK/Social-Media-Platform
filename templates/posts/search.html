@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Search | SocialGram{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="glass-card p-4">
+      <h4 class="fw-bold mb-3"><i class="bi bi-search me-2 text-primary"></i> Search Results for "{{ query }}"</h4>
+
+      <!-- Users Results -->
+      <div class="mb-4">
+        <h6 class="fw-bold text-muted border-bottom pb-2">Users</h6>
+        {% if users %}
+          <div class="list-group list-group-flush">
+            {% for u in users %}
+              <a href="{% url 'profile' u.username %}" class="list-group-item list-group-item-action bg-transparent text-reset d-flex align-items-center gap-3 border-0 py-2">
+                <img src="{% if u.profile_pic %}{{ u.profile_pic.url }}{% else %}https://picsum.photos/id/1005/100/100{% endif %}" width="40" height="40" class="rounded-circle">
+                <div>
+                  <div class="fw-bold">@{{ u.username }}</div>
+                  <small class="text-muted">{{ u.get_full_name }}</small>
+                </div>
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-muted small">No users found.</p>
+        {% endif %}
+      </div>
+
+      <!-- Posts Results -->
+      <div>
+        <h6 class="fw-bold text-muted border-bottom pb-2">Posts</h6>
+        {% if posts %}
+          <div class="row row-cols-3 g-2 mt-2">
+            {% for p in posts %}
+              <div class="col">
+                <a href="{% url 'post_detail' p.pk %}" class="d-block ratio ratio-1x1 overflow-hidden rounded">
+                  <img src="{{ p.image.url }}" class="img-fluid object-fit-cover w-100 h-100" alt="Post">
+                </a>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-muted small">No matching posts found.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

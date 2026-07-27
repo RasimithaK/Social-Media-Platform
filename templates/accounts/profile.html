@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}@{{ profile_user.username }} | SocialGram{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <!-- Profile Header Card -->
+    <div class="glass-card p-4 mb-4">
+      <div class="row align-items-center">
+        <div class="col-md-3 text-center mb-3 mb-md-0">
+          <div class="avatar-ring" style="width: 110px; height: 110px;">
+            <img src="{% if profile_user.profile_pic %}{{ profile_user.profile_pic.url }}{% else %}https://picsum.photos/id/1005/200/200{% endif %}" width="100" height="100" class="rounded-circle">
+          </div>
+        </div>
+
+        <div class="col-md-9">
+          <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+            <h3 class="mb-0 fw-bold">@{{ profile_user.username }}</h3>
+            {% if request.user == profile_user %}
+              <a href="{% url 'edit_profile' %}" class="btn btn-sm btn-outline-secondary">Edit Profile</a>
+            {% else %}
+              <button class="btn btn-sm follow-btn {% if is_following %}btn-outline-secondary{% else %}btn-primary{% endif %}" data-username="{{ profile_user.username }}">
+                {% if is_following %}Following{% else %}Follow{% endif %}
+              </button>
+            {% endif %}
+          </div>
+
+          <!-- Stats -->
+          <div class="d-flex gap-4 mb-3 fs-6">
+            <div><strong class="fw-bold">{{ posts_count }}</strong> posts</div>
+            <div>
+              <a href="{% url 'followers_list' profile_user.username %}" class="text-decoration-none text-reset">
+                <strong class="fw-bold" id="followers-count">{{ followers_count }}</strong> followers
+              </a>
+            </div>
+            <div>
+              <a href="{% url 'following_list' profile_user.username %}" class="text-decoration-none text-reset">
+                <strong class="fw-bold">{{ following_count }}</strong> following
+              </a>
+            </div>
+          </div>
+
+          <!-- Bio & Details -->
+          <div>
+            <h6 class="fw-bold mb-1">{{ profile_user.get_full_name|default:profile_user.username }}</h6>
+            <p class="mb-1 text-muted">{{ profile_user.bio|default:"No bio yet." }}</p>
+            {% if profile_user.website %}
+              <a href="{{ profile_user.website }}" target="_blank" class="text-primary text-decoration-none small"><i class="bi bi-link-45deg"></i> {{ profile_user.website }}</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Posts Grid -->
+    <div class="glass-card p-3">
+      <h5 class="fw-bold mb-3 border-bottom pb-2"><i class="bi bi-grid-3x3 me-2"></i> Posts</h5>
+      {% if posts %}
+        <div class="row row-cols-3 g-2">
+          {% for post in posts %}
+            <div class="col">
+              <a href="{% url 'post_detail' post.pk %}" class="d-block position-relative ratio ratio-1x1 overflow-hidden rounded">
+                <img src="{{ post.image.url }}" class="img-fluid object-fit-cover w-100 h-100" alt="Post">
+              </a>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="text-center py-5 text-muted">
+          <i class="bi bi-camera fs-1"></i>
+          <p class="mt-2">No posts yet.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
